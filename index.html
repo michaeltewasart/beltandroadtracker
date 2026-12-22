@@ -176,6 +176,11 @@
         class="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[max(1.25rem,env(safe-area-inset-bottom))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         <img id="sheet-image" alt="" class="hidden aspect-[16/7] w-full object-cover sm:rounded-t-3xl" />
+        <!-- Shown instead of the photo when a project has none, or its photo fails to load -->
+        <div id="sheet-image-placeholder" class="hidden aspect-[16/7] w-full flex-col items-center justify-center gap-2 bg-neutral-800 text-neutral-500 sm:rounded-t-3xl light:bg-neutral-200">
+          <svg class="size-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="m21 16-5-5L5 20" /></svg>
+          <span class="text-sm font-medium">No photo yet</span>
+        </div>
         <div class="px-5 pt-3 sm:px-6 sm:pt-5">
           <div class="flex flex-col items-start gap-1.5">
             <span id="sheet-type" class="inline-flex items-center rounded-full bg-brand/15 px-2.5 py-1 text-[14px]/[18px] font-bold uppercase tracking-wider text-brand light:text-orange-700">
