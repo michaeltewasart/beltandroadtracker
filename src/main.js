@@ -34,6 +34,7 @@ const els = {
   sheetHandle: $('sheet-handle'),
   sheetThumb: $('sheet-thumb'),
   image: $('sheet-image'),
+  imagePlaceholder: $('sheet-image-placeholder'),
   typeText: $('sheet-type-text'),
   sheetStatus: $('sheet-status'),
   name: $('sheet-name'),
@@ -336,10 +337,18 @@ function renderSheet(p) {
     }),
   );
 
+  const showPlaceholder = (show) => {
+    els.imagePlaceholder.classList.toggle('hidden', !show);
+    els.imagePlaceholder.classList.toggle('flex', show);
+  };
   els.image.classList.add('hidden');
+  showPlaceholder(!p.image);
   if (p.image) {
     els.image.onload = () => els.image.classList.remove('hidden');
-    els.image.onerror = () => els.image.classList.add('hidden');
+    els.image.onerror = () => {
+      els.image.classList.add('hidden');
+      showPlaceholder(true);
+    };
     // Local photos (public/images/projects/) are site-relative; CMS images are full URLs.
     els.image.src = /^https?:/.test(p.image) ? p.image : `${import.meta.env.BASE_URL}${p.image}`;
   } else {
